@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar - Modern Digital Store</title>
+    <meta name="description" content="A premium digital store for managing and buying products.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <nav class="navbar glass">
+        <div class="logo">
+            <ion-icon name="planet-outline"></ion-icon> Stellar
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn active" id="btn-shop">Shop</button>
+            <button class="nav-btn" id="btn-admin">Manage Store</button>
+        </div>
+        <div class="cart-icon" id="cart-icon">
+            <ion-icon name="cart-outline"></ion-icon>
+            <span class="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- SHOP VIEW -->
+    <main id="view-shop" class="view active">
+        <header class="hero">
+            <h1>Elevate Your Digital Experience</h1>
+            <p>Premium tools tailored for modern creators.</p>
+        </header>
+        
+        <section class="products">
+            <div class="product-grid" id="product-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ADMIN VIEW -->
+    <main id="view-admin" class="view">
+        <header class="hero">
+            <h1>Store Management</h1>
+            <p>Control your inventory and add new products.</p>
+        </header>
+
+        <section class="admin-panel glass">
+            <h2>Add New Product</h2>
+            <form id="add-product-form" class="admin-form">
+                <div class="form-group">
+                    <label for="p-name">Product Name</label>
+                    <input type="text" id="p-name" required placeholder="e.g. Neon Keyboard">
+                </div>
+                <div class="form-group">
+                    <label for="p-price">Price ($)</label>
+                    <input type="number" id="p-price" required placeholder="e.g. 99" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="p-image">Image URL</label>
+                    <input type="url" id="p-image" required placeholder="e.g. https://images.unsplash.com/...">
+                </div>
+                <button type="submit" class="btn-primary">Add Product</button>
+            </form>
+            
+            <div class="inventory-section">
+                <h2>Current Inventory</h2>
+                <div class="inventory-list" id="inventory-list">
+                    <!-- Inventory injected by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CART MODAL -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content glass">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-btn" id="close-cart"><ion-icon name="close-outline"></ion-icon></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items injected by JS -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">Total: $<span id="cart-total-price">0.00</span></div>
+                <button class="btn-primary w-100">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
